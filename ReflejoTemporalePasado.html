@@ -231,7 +231,6 @@
         let currentIndex = 0;
         let currentTask;
         let combo = 0;
-        let isTransitioning = false;
         let audioCtx = null;
 
         const inputElement = document.getElementById('answer');
@@ -314,34 +313,23 @@
             document.getElementById('sentence-en').innerText = currentTask.en;
             inputElement.value = "";
             feedbackElement.innerHTML = "";
-            isTransitioning = false;
             inputElement.focus();
         }
 
         inputElement.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter' && !isTransitioning) {
+            if (e.key === 'Enter') {
                 const userAnswer = normalize(inputElement.value);
                 const correctAnswer = normalize(currentTask.es);
 
                 if (userAnswer === correctAnswer) {
-                    isTransitioning = true;
                     combo++;
-
                     playComboSound(combo);
-
-                    const comboBadge = combo >= 4
-                        ? ` <span style="color:#f1c40f;">★ Combo x${combo}!</span>`
-                        : combo > 1
-                            ? ` <span style="color:#4ecca3;">(Combo x${combo})</span>`
-                            : '';
-
-                    feedbackElement.innerHTML = `<span style="color:#55efc4; font-weight:bold;">¡Excelente!</span>${comboBadge}<br><small style="color:#808dad;">${currentTask.es}</small>`;
+                    feedbackElement.innerHTML = `<span style="color:#55efc4; font-weight:bold;">¡Excelente!</span><br><small style="color:#808dad;">${currentTask.es}</small>`;
                     setTimeout(nextQuestion, 1500);
                 } else {
+                    combo = 0;
                     playErrorSound();
-                    feedbackElement.innerHTML = `
-                    <span style="color:#ff7675; font-weight:bold;">Correction:</span><br>
-                    <b style="color:#fff;">${currentTask.es}</b>
+                    feedbackElement.innerHTML = `<span style="color:#ff7675; font-weight:bold;">Correction:</span><br><b style="color:#fff;">${currentTask.es}</b>
                 `;
                 }
             }
