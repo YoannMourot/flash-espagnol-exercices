@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Clock Reflex: Telling the Time in Spanish</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #1a1a2e;
+            color: #fff;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .card {
+            background: #16213e;
+            padding: 2.5rem;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            border: 1px solid #0f3460;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            color: #e94560;
+            margin: 0;
+            font-size: 1.9rem;
+        }
+
+        .subtitle {
+            color: #f1c40f;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-top: 5px;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        details.description {
+            background: rgba(15, 52, 96, 0.6);
+            border-left: 3px solid #4ecca3;
+            border-radius: 8px;
+            padding: 12px 18px;
+            margin-bottom: 22px;
+            text-align: left;
+            font-size: 0.88rem;
+            color: #d1d8e0;
+            line-height: 1.55;
+        }
+
+        details.description summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: #4ecca3;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            user-select: none;
+        }
+
+        details.description summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details.description summary::after {
+            content: "▼";
+            font-size: 0.75rem;
+            transition: transform 0.2s ease;
+        }
+
+        details.description[open] summary::after {
+            transform: rotate(180deg);
+        }
+
+        details.description[open] summary {
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(78, 204, 163, 0.2);
+        }
+
+        details.description ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+
+        details.description li {
+            margin-bottom: 8px;
+        }
+
+        details.description li:last-child {
+            margin-bottom: 0;
+        }
+
+        details.description strong {
+            color: #fff;
+        }
+
+        .instruction {
+            color: #808dad;
+            margin-bottom: 15px;
+            font-style: italic;
+            font-size: 0.92rem;
+        }
+
+        .time-display {
+            font-size: 2.6rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin: 20px 0;
+            color: #4ecca3;
+            min-height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            border: 2px solid transparent;
+            background: #0f3460;
+            color: #fff;
+            box-sizing: border-box;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #e94560;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            min-height: 60px;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        .progress {
+            margin-top: 15px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #808dad;
+            border-top: 1px solid #0f3460;
+            padding-top: 15px;
+        }
+
+        .progress span {
+            color: #f1c40f;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Clock Reflex</h1>
+    <div class="subtitle">Telling the Time in Spanish: :00 to :30 (A1)</div>
+
+    <details class="description">
+        <summary>How it works & Grammar Rule</summary>
+        <ul>
+            <li><strong>Singular vs. Plural:</strong> In Spanish, use <strong>Es la</strong> only for 1 o'clock
+                (<em>Es la una</em>) and <strong>Son las</strong> for every other hour from 2 to 12 (<em>Son las
+                    dos</em>, <em>Son las diez</em>).
+            </li>
+            <li><strong>Minutes up to :30:</strong> Add minutes using <strong>y</strong> + the number (<em>Son las
+                tres y diez</em> — 3:10). Use <strong>y cuarto</strong> for :15 (quarter past) and <strong>y
+                media</strong> for :30 (half past).
+            </li>
+        </ul>
+    </details>
+
+    <div class="instruction">Write out the displayed time in Spanish (from :00 to :30). Accents and punctuation
+        are ignored.</div>
+    <div class="time-display" id="clock">00:00</div>
+    <input type="text" id="answer" placeholder="Write the time in Spanish..." autocomplete="off">
+    <div class="feedback" id="feedback"></div>
+    <div class="progress"><span id="progress">0/0</span></div>
+</div>
+
+<script>
+    // Fixed sequential database (Times from :00 to :30 covering singular, plural, cuarto, media & numbers)
+    const database = [
+        {clock: "01:00", hour: 1, min: 0, es: "Es la una."},
+        {clock: "03:00", hour: 3, min: 0, es: "Son las tres."},
+        {clock: "05:15", hour: 5, min: 15, es: "Son las cinco y cuarto."},
+        {clock: "08:30", hour: 8, min: 30, es: "Son las ocho y media."},
+        {clock: "02:10", hour: 2, min: 10, es: "Son las dos y diez."},
+        {clock: "01:15", hour: 1, min: 15, es: "Es la una y cuarto."},
+        {clock: "04:20", hour: 4, min: 20, es: "Son las cuatro y veinte."},
+        {clock: "07:05", hour: 7, min: 5, es: "Son las siete y cinco."},
+        {clock: "10:30", hour: 10, min: 30, es: "Son las diez y media."},
+        {clock: "12:00", hour: 12, min: 0, es: "Son las doce."},
+        {clock: "01:30", hour: 1, min: 30, es: "Es la una y media."},
+        {clock: "06:25", hour: 6, min: 25, es: "Son las seis y veinticinco."},
+        {clock: "09:15", hour: 9, min: 15, es: "Son las nueve y cuarto."},
+        {clock: "11:12", hour: 11, min: 12, es: "Son las once y doce."},
+        {clock: "03:22", hour: 3, min: 22, es: "Son las tres y veintidós."},
+        {clock: "02:00", hour: 2, min: 0, es: "Son las dos."},
+        {clock: "05:18", hour: 5, min: 18, es: "Son las cinco y dieciocho."},
+        {clock: "08:15", hour: 8, min: 15, es: "Son las ocho y cuarto."},
+        {clock: "01:07", hour: 1, min: 7, es: "Es la una y siete."},
+        {clock: "04:30", hour: 4, min: 30, es: "Son las cuatro y media."},
+        {clock: "07:29", hour: 7, min: 29, es: "Son las siete y veintinueve."},
+        {clock: "10:14", hour: 10, min: 14, es: "Son las diez y catorce."},
+        {clock: "12:15", hour: 12, min: 15, es: "Son las doce y cuarto."},
+        {clock: "09:16", hour: 9, min: 16, es: "Son las nueve y dieciséis."},
+        {clock: "11:30", hour: 11, min: 30, es: "Son las once y media."}
+    ];
+
+    let currentIndex = 0;
+    let completedCount = 0;
+    let currentTask;
+    let combo = 0;
+    let isTransitioning = false;
+    let audioCtx = null;
+
+    const clockElement = document.getElementById('clock');
+    const inputElement = document.getElementById('answer');
+    const feedbackElement = document.getElementById('feedback');
+    const progressElement = document.getElementById('progress');
+
+    function updateProgress() {
+        progressElement.innerText = `${completedCount}/${database.length}`;
+    }
+
+    function getAudioContext() {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+        }
+        return audioCtx;
+    }
+
+    function playTone(freq, startTime, duration, type = 'triangle', volume = 0.2) {
+        const ctx = getAudioContext();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        gain.gain.setValueAtTime(0.001, startTime);
+        gain.gain.linearRampToValueAtTime(volume, startTime + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(startTime);
+        osc.stop(startTime + duration);
+    }
+
+    function playComboSound(streak) {
+        const ctx = getAudioContext();
+        const now = ctx.currentTime;
+
+        if (streak === 1) {
+            // Combo 1: simple rising chime
+            playTone(523.25, now, 0.16, 'triangle', 0.2);        // C5
+            playTone(659.25, now + 0.09, 0.22, 'triangle', 0.22); // E5
+        } else if (streak === 2) {
+            // Combo 2: higher rising chime
+            playTone(587.33, now, 0.16, 'triangle', 0.22);        // D5
+            playTone(739.99, now + 0.09, 0.24, 'triangle', 0.24); // F#5
+        } else if (streak === 3) {
+            // Combo 3: high tension chime before final combo
+            playTone(659.25, now, 0.16, 'triangle', 0.24);        // E5
+            playTone(830.61, now + 0.09, 0.26, 'triangle', 0.26); // G#5
+        } else {
+            // Combo 4, 5, 6, 7+: Final combo fanfare
+            playTone(523.25, now, 0.14, 'triangle', 0.22);          // C5
+            playTone(659.25, now + 0.07, 0.14, 'triangle', 0.22);   // E5
+            playTone(783.99, now + 0.14, 0.16, 'triangle', 0.24);   // G5
+            playTone(1046.50, now + 0.21, 0.45, 'triangle', 0.28);  // C6
+            playTone(1318.51, now + 0.25, 0.42, 'sine', 0.14);      // E6 harmonic sparkle
+        }
+    }
+
+    function playErrorSound() {
+        const ctx = getAudioContext();
+        const now = ctx.currentTime;
+        playTone(220, now, 0.18, 'sawtooth', 0.1);
+        playTone(185, now + 0.12, 0.24, 'sawtooth', 0.1);
+    }
+
+    // Full string normalization (removes accents, punctuation, extra spaces)
+    function normalize(str) {
+        return str.toLowerCase()
+            .normalize("NFD").replace(/[\u0300-\u036f]/g, "") // Remove accents
+            .replace(/[.,;!?¿¡'’\-]/g, " ") // Replace punctuation with spaces
+            .replace(/\s+/g, " ") // Collapse multiple spaces
+            .trim();
+    }
+
+    function getErrorHint(userAnswer) {
+        if (currentTask.hour === 1 && userAnswer.startsWith("son las")) {
+            return "Use <b>'Es la'</b> for 1 o'clock (singular).";
+        }
+        if (currentTask.hour !== 1 && userAnswer.startsWith("es la")) {
+            return "Use <b>'Son las'</b> for plural hours (2 to 12).";
+        }
+        if (currentTask.min === 15 && !userAnswer.includes("cuarto")) {
+            return "For :15, use <b>'y cuarto'</b> (quarter past).";
+        }
+        if (currentTask.min === 30 && !userAnswer.includes("media")) {
+            return "For :30, use <b>'y media'</b> (half past).";
+        }
+        return `<b style="color:#fff;">${currentTask.es}</b>`;
+    }
+
+    function nextQuestion() {
+        if (completedCount >= database.length) {
+            completedCount = 0;
+            updateProgress();
+        }
+        currentTask = database[currentIndex];
+        currentIndex = (currentIndex + 1) % database.length;
+        clockElement.innerText = currentTask.clock;
+        inputElement.value = "";
+        feedbackElement.innerHTML = "";
+        isTransitioning = false;
+        inputElement.focus();
+    }
+
+    inputElement.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && !isTransitioning) {
+            const userAnswer = normalize(inputElement.value);
+            const correctAnswer = normalize(currentTask.es);
+
+            if (userAnswer === correctAnswer) {
+                isTransitioning = true;
+                combo++;
+                completedCount++;
+                updateProgress();
+                playComboSound(combo);
+                feedbackElement.innerHTML = `<span style="color:#55efc4; font-weight:bold;">¡Muy bien!</span><br><small style="color:#808dad;">${currentTask.es}</small>`;
+                setTimeout(nextQuestion, 1500);
+            } else {
+                combo = 0;
+                playErrorSound();
+                const hint = getErrorHint(userAnswer);
+                feedbackElement.innerHTML = `<span style="color:#ff7675; font-weight:bold;">Correction:</span><br>${hint}`;
+            }
+        }
+    });
+
+    updateProgress();
+    nextQuestion();
+</script>
+</body>
+</html>
