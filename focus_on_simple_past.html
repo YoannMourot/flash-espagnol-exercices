@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Past Reflex: -AR, -ER & -IR Endings</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #1a1a2e;
+            color: #fff;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .card {
+            background: #16213e;
+            padding: 2.5rem;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            border: 1px solid #0f3460;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            color: #e94560;
+            margin: 0;
+            font-size: 1.9rem;
+        }
+
+        .subtitle {
+            color: #f1c40f;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-top: 5px;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        details.description {
+            background: rgba(15, 52, 96, 0.6);
+            border-left: 3px solid #4ecca3;
+            border-radius: 8px;
+            padding: 12px 18px;
+            margin-bottom: 22px;
+            text-align: left;
+            font-size: 0.88rem;
+            color: #d1d8e0;
+            line-height: 1.55;
+        }
+
+        details.description summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: #4ecca3;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            user-select: none;
+        }
+
+        details.description summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details.description summary::after {
+            content: "▼";
+            font-size: 0.75rem;
+            transition: transform 0.2s ease;
+        }
+
+        details.description[open] summary::after {
+            transform: rotate(180deg);
+        }
+
+        details.description[open] summary {
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(78, 204, 163, 0.2);
+        }
+
+        details.description ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+
+        details.description li {
+            margin-bottom: 8px;
+        }
+
+        details.description li:last-child {
+            margin-bottom: 0;
+        }
+
+        details.description strong {
+            color: #fff;
+        }
+
+        .endings-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.83rem;
+            background: rgba(22, 33, 62, 0.75);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .endings-table th,
+        .endings-table td {
+            padding: 6px 10px;
+            border-bottom: 1px solid rgba(78, 204, 163, 0.15);
+            text-align: left;
+        }
+
+        .endings-table th {
+            color: #f1c40f;
+            font-weight: 600;
+        }
+
+        .endings-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .endings-table span.ending {
+            color: #4ecca3;
+            font-weight: bold;
+        }
+
+        .instruction {
+            color: #808dad;
+            margin-bottom: 15px;
+            font-style: italic;
+            font-size: 0.92rem;
+        }
+
+        .sentence-display {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #4ecca3;
+            min-height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            border: 2px solid transparent;
+            background: #0f3460;
+            color: #fff;
+            box-sizing: border-box;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #e94560;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            min-height: 60px;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        .progress {
+            margin-top: 15px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #808dad;
+            border-top: 1px solid #0f3460;
+            padding-top: 15px;
+        }
+
+        .progress span {
+            color: #f1c40f;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Simple Past Reflex</h1>
+    <div class="subtitle">Regular Endings: -AR, -ER & -IR (A2)</div>
+
+    <details class="description">
+        <summary>How it works & Simple Past Endings</summary>
+        <ul>
+            <li><strong>3 Verb Groups, Only 2 Ending Sets:</strong> Spanish verbs belong to 3 groups based on their
+                infinitive (<strong>-AR</strong>, <strong>-ER</strong>, <strong>-IR</strong>). Good news: in the
+                Simple Past, <strong>-ER and -IR share the exact same endings</strong>!
+            </li>
+            <li><strong>Drop the infinitive ending & add:</strong>
+                <table class="endings-table">
+                    <thead>
+                    <tr>
+                        <th>Person</th>
+                        <th>1st Group (-AR)</th>
+                        <th>2nd & 3rd (-ER / -IR)</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>yo (I)</td>
+                        <td><span class="ending">-é</span> (habl<strong>é</strong>)</td>
+                        <td><span class="ending">-í</span> (com<strong>í</strong> / viv<strong>í</strong>)</td>
+                    </tr>
+                    <tr>
+                        <td>tú (you)</td>
+                        <td><span class="ending">-aste</span> (habl<strong>aste</strong>)</td>
+                        <td><span class="ending">-iste</span> (com<strong>iste</strong> / viv<strong>iste</strong>)</td>
+                    </tr>
+                    <tr>
+                        <td>él / ella (he / she)</td>
+                        <td><span class="ending">-ó</span> (habl<strong>ó</strong>)</td>
+                        <td><span class="ending">-ió</span> (com<strong>ió</strong> / viv<strong>ió</strong>)</td>
+                    </tr>
+                    <tr>
+                        <td>nosotros (we)</td>
+                        <td><span class="ending">-amos</span> (habl<strong>amos</strong>)</td>
+                        <td><span class="ending">-imos</span> (com<strong>imos</strong> / viv<strong>imos</strong>)</td>
+                    </tr>
+                    <tr>
+                        <td>vosotros (you all)</td>
+                        <td><span class="ending">-asteis</span> (habl<strong>asteis</strong>)</td>
+                        <td><span class="ending">-isteis</span> (com<strong>isteis</strong> / viv<strong>isteis</strong>)</td>
+                    </tr>
+                    <tr>
+                        <td>ellos / ellas (they)</td>
+                        <td><span class="ending">-aron</span> (habl<strong>aron</strong>)</td>
+                        <td><span class="ending">-ieron</span> (com<strong>ieron</strong> / viv<strong>ieron</strong>)</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </li>
+        </ul>
+    </details>
+
+    <div class="instruction">Translate these everyday Simple Past sentences into Spanish (omit subject pronouns like
+        yo/tú; accents and punctuation are ignored).</div>
+    <div class="sentence-display" id="sentence-en">Loading...</div>
+    <input type="text" id="answer" placeholder="Your translation here..." autocomplete="off">
+    <div class="feedback" id="feedback"></div>
+    <div class="progress"><span id="progress">0/0</span></div>
+</div>
+
+<script>
+    // Fixed sequential database (30 regular Simple Past sentences across -AR, -ER, and -IR)
+    const database = [
+        {en: "Yesterday, I spoke with Maria.", es: "Ayer hablé con María."},
+        {en: "Last night, I ate a salad.", es: "Anoche comí una ensalada."},
+        {en: "Two days ago, I wrote a letter.", es: "Hace dos días escribí una carta."},
+        {en: "Yesterday, you bought fresh bread.", es: "Ayer compraste pan fresco."},
+        {en: "Last night, you drank orange juice.", es: "Anoche bebiste zumo de naranja."},
+        {en: "Yesterday morning, you opened the window.", es: "Ayer por la mañana abriste la ventana."},
+        {en: "Last year, she worked in Madrid.", es: "El año pasado trabajó en Madrid."},
+        {en: "Three years ago, he sold his car.", es: "Hace tres años vendió su coche."},
+        {en: "In 2022, she lived in Barcelona.", es: "En 2022 vivió en Barcelona."},
+        {en: "Last weekend, we walked in the park.", es: "El fin de semana pasado caminamos por el parque."},
+        {en: "Last month, we learned a lot of Spanish.", es: "El mes pasado aprendimos mucho español."},
+        {en: "Yesterday, we shared a pizza.", es: "Ayer compartimos una pizza."},
+        {en: "Last Saturday, you all danced at the party.", es: "El sábado pasado bailasteis en la fiesta."},
+        {en: "Yesterday, you all ran five kilometers.", es: "Ayer corristeis cinco kilómetros."},
+        {en: "Last week, you all received a package.", es: "La semana pasada recibisteis un paquete."},
+        {en: "Last summer, they traveled to Mexico.", es: "El verano pasado viajaron a México."},
+        {en: "Yesterday, they understood the lesson.", es: "Ayer comprendieron la lección."},
+        {en: "Last night, they went out with friends.", es: "Anoche salieron con amigos."},
+        {en: "Yesterday afternoon, I studied for the exam.", es: "Ayer por la tarde estudié para el examen."},
+        {en: "Yesterday, she broke a glass.", es: "Ayer rompió un vaso."},
+        {en: "Last Sunday, I climbed the mountain.", es: "El domingo pasado subí la montaña."},
+        {en: "Last night, you cooked dinner.", es: "Anoche cocinaste la cena."},
+        {en: "Yesterday, they answered all the questions.", es: "Ayer respondieron todas las preguntas."},
+        {en: "Last year, we decided to move.", es: "El año pasado decidimos mudarnos."},
+        {en: "Yesterday, he listened to music.", es: "Ayer escuchó música."},
+        {en: "Yesterday, we ate at the restaurant.", es: "Ayer comimos en el restaurante."},
+        {en: "Last month, you attended the concert.", es: "El mes pasado asististe al concierto."},
+        {en: "Last Sunday, we cleaned the house.", es: "El domingo pasado limpiamos la casa."},
+        {en: "Yesterday, I put the keys in my bag.", es: "Ayer metí las llaves en mi bolso."},
+        {en: "In 2020, they discovered a new island.", es: "En 2020 descubrieron una isla nueva."}
+    ];
+
+    let currentIndex = 0;
+    let completedCount = 0;
+    let currentTask;
+    let combo = 0;
+    let isTransitioning = false;
+    let audioCtx = null;
+
+    const inputElement = document.getElementById('answer');
+    const feedbackElement = document.getElementById('feedback');
+    const progressElement = document.getElementById('progress');
+
+    function updateProgress() {
+        progressElement.innerText = `${completedCount}/${database.length}`;
+    }
+
+    function getAudioContext() {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+        }
+        return audioCtx;
+    }
+
+    function playTone(freq, startTime, duration, type = 'triangle', volume = 0.2) {
+        const ctx = getAudioContext();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        gain.gain.setValueAtTime(0.001, startTime);
+        gain.gain.linearRampToValueAtTime(volume, startTime + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(startTime);
+        osc.stop(startTime + duration);
+    }
+
+    function playComboSound(streak) {
+        const ctx = getAudioContext();
+        const now = ctx.currentTime;
+
+        if (streak === 1) {
+            // Combo 1: simple rising chime
+            playTone(523.25, now, 0.16, 'triangle', 0.2);        // C5
+            playTone(659.25, now + 0.09, 0.22, 'triangle', 0.22); // E5
+        } else if (streak === 2) {
+            // Combo 2: higher rising chime
+            playTone(587.33, now, 0.16, 'triangle', 0.22);        // D5
+            playTone(739.99, now + 0.09, 0.24, 'triangle', 0.24); // F#5
+        } else if (streak === 3) {
+            // Combo 3: high tension chime before final combo
+            playTone(659.25, now, 0.16, 'triangle', 0.24);        // E5
+            playTone(830.61, now + 0.09, 0.26, 'triangle', 0.26); // G#5
+        } else {
+            // Combo 4, 5, 6, 7+: Final combo fanfare
+            playTone(523.25, now, 0.14, 'triangle', 0.22);          // C5
+            playTone(659.25, now + 0.07, 0.14, 'triangle', 0.22);   // E5
+            playTone(783.99, now + 0.14, 0.16, 'triangle', 0.24);   // G5
+            playTone(1046.50, now + 0.21, 0.45, 'triangle', 0.28);  // C6
+            playTone(1318.51, now + 0.25, 0.42, 'sine', 0.14);      // E6 harmonic sparkle
+        }
+    }
+
+    function playErrorSound() {
+        const ctx = getAudioContext();
+        const now = ctx.currentTime;
+        playTone(220, now, 0.18, 'sawtooth', 0.1);
+        playTone(185, now + 0.12, 0.24, 'sawtooth', 0.1);
+    }
+
+    // Full string normalization (removes accents, punctuation, extra spaces)
+    function normalize(str) {
+        return str.toLowerCase()
+            .normalize("NFD").replace(/[\u0300-\u036f]/g, "") // Remove accents
+            .replace(/[.,;!?¿¡'’\-]/g, " ") // Replace punctuation with spaces
+            .replace(/\s+/g, " ") // Collapse multiple spaces
+            .trim();
+    }
+
+    function nextQuestion() {
+        if (completedCount >= database.length) {
+            completedCount = 0;
+            updateProgress();
+        }
+        currentTask = database[currentIndex];
+        currentIndex = (currentIndex + 1) % database.length;
+        document.getElementById('sentence-en').innerText = currentTask.en;
+        inputElement.value = "";
+        feedbackElement.innerHTML = "";
+        isTransitioning = false;
+        inputElement.focus();
+    }
+
+    inputElement.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && !isTransitioning) {
+            const userAnswer = normalize(inputElement.value);
+            const correctAnswer = normalize(currentTask.es);
+
+            if (userAnswer === correctAnswer) {
+                isTransitioning = true;
+                combo++;
+                completedCount++;
+                updateProgress();
+                playComboSound(combo);
+                feedbackElement.innerHTML = `<span style="color:#55efc4; font-weight:bold;">¡Excelente!</span><br><small style="color:#808dad;">${currentTask.es}</small>`;
+                setTimeout(nextQuestion, 1500);
+            } else {
+                combo = 0;
+                playErrorSound();
+                feedbackElement.innerHTML = `<span style="color:#ff7675; font-weight:bold;">Correction:</span><br><b style="color:#fff;">${currentTask.es}</b>`;
+            }
+        }
+    });
+
+    updateProgress();
+    nextQuestion();
+</script>
+</body>
+</html>
