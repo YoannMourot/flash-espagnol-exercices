@@ -107,7 +107,7 @@
             width: 100%;
             border-collapse: collapse;
             margin-top: 10px;
-            font-size: 0.83rem;
+            font-size: 0.82rem;
             background: rgba(22, 33, 62, 0.75);
             border-radius: 6px;
             overflow: hidden;
@@ -115,7 +115,7 @@
 
         .endings-table th,
         .endings-table td {
-            padding: 6px 10px;
+            padding: 6px 8px;
             border-bottom: 1px solid rgba(78, 204, 163, 0.15);
             text-align: left;
         }
@@ -194,7 +194,7 @@
 
 <div class="card">
     <h1>Gustar Reflex</h1>
-    <div class="subtitle">Verbs Like Gustar (A1–A2)</div>
+    <div class="subtitle">Verbs Like Gustar & Emphatic Pronouns (A1–A2)</div>
 
     <details class="description">
         <summary>How it works & Grammar Rule</summary>
@@ -205,45 +205,45 @@
                 <table class="endings-table">
                     <thead>
                     <tr>
-                        <th>Person</th>
+                        <th>Emphasis (a + …)</th>
                         <th>Pronoun</th>
-                        <th>Singular / Infinitive</th>
+                        <th>Sing. / Infinitive</th>
                         <th>Plural Noun</th>
                     </tr>
                     </thead>
                     <tbody>
                     <tr>
-                        <td>I</td>
+                        <td><span class="ending">a mí</span></td>
                         <td><span class="ending">me</span></td>
                         <td>gusta</td>
                         <td>gustan</td>
                     </tr>
                     <tr>
-                        <td>you</td>
+                        <td><span class="ending">a ti</span></td>
                         <td><span class="ending">te</span></td>
                         <td>gusta</td>
                         <td>gustan</td>
                     </tr>
                     <tr>
-                        <td>he / she</td>
+                        <td><span class="ending">a él / ella / usted</span></td>
                         <td><span class="ending">le</span></td>
                         <td>gusta</td>
                         <td>gustan</td>
                     </tr>
                     <tr>
-                        <td>we</td>
+                        <td><span class="ending">a nosotros / as</span></td>
                         <td><span class="ending">nos</span></td>
                         <td>gusta</td>
                         <td>gustan</td>
                     </tr>
                     <tr>
-                        <td>you all</td>
+                        <td><span class="ending">a vosotros / as</span></td>
                         <td><span class="ending">os</span></td>
                         <td>gusta</td>
                         <td>gustan</td>
                     </tr>
                     <tr>
-                        <td>they</td>
+                        <td><span class="ending">a ellos / ellas / ustedes</span></td>
                         <td><span class="ending">les</span></td>
                         <td>gusta</td>
                         <td>gustan</td>
@@ -251,11 +251,16 @@
                     </tbody>
                 </table>
             </li>
-            <li><strong>Key Tricks:</strong> Always keep the definite article before nouns (<em>el café</em>,
-                <em>la música</em>) and body parts (<em>Me duele <strong>la</strong> cabeza</em>, not <em>mi</em>).
-                Even <strong>multiple infinitives</strong> stay singular (<em>Nos gust<strong>a</strong> cocinar y
-                    bailar</em>). Put <strong>no</strong> before the pronoun for negatives (<em>No me gusta...</em>),
-                and add <strong>A + name</strong> when naming someone (<em>A María le encanta...</em>).
+            <li><strong>Doubling Pronouns for Emphasis:</strong> When emphasizing, contrasting, or asking
+                <em>"And you…?"</em>, always include <strong>a</strong> before the stressed pronoun AND keep the
+                short pronoun before the verb: <em>¿Y <strong>a ti, te</strong> gustan…?</em>,
+                <em><strong>A vosotros os</strong> encanta…</em> (never omit <strong>a</strong> or drop the short
+                pronoun).
+            </li>
+            <li><strong>Negation & Key Tricks:</strong> Put <strong>no</strong> right before the short pronoun
+                (<em>A ti <strong>no te</strong> gustan…</em>). Keep definite articles before nouns (<em>el café</em>)
+                and body parts (<em>Me duele <strong>la</strong> cabeza</em>, not <em>mi</em>). Multiple infinitives
+                stay singular (<em>Nos gust<strong>a</strong> cocinar y bailar</em>).
             </li>
             <li><strong>Verbs used:</strong> <em>gustar</em> (like), <em>encantar</em> (love), <em>doler</em>
                 (hurt), <em>molestar</em> (bother), <em>interesar</em> (interest), <em>importar</em> (matter),
@@ -264,8 +269,9 @@
         </ul>
     </details>
 
-    <div class="instruction">Translate into Spanish (omit optional emphases like "a mí/a ti" unless a person is
-        named; accents and punctuation are ignored).</div>
+    <div class="instruction">Translate into Spanish. Include the emphatic pronoun (<em>a mí, a ti, a vosotros…</em>)
+        when prompted by "As for…" or "And…", and default to masculine plural unless (fem.) is noted. Accents and
+        punctuation are ignored.</div>
     <div class="sentence-display" id="sentence-en">Loading...</div>
     <input type="text" id="answer" placeholder="Your translation here..." autocomplete="off">
     <div class="feedback" id="feedback"></div>
@@ -273,37 +279,53 @@
 </div>
 
 <script>
-    // Fixed sequential database (30 sentences covering gustar & similar affective verbs)
+    // Fixed sequential database (46 sentences mixing standard and emphatic pronouns)
     const database = [
         {en: "I like coffee.", es: "Me gusta el café."},
         {en: "I like apples.", es: "Me gustan las manzanas."},
+        {en: "And you (singular), do you like candy?", es: "¿Y a ti, te gustan los caramelos?"},
         {en: "I like to travel.", es: "Me gusta viajar."},
         {en: "I don't like the cold.", es: "No me gusta el frío."},
+        {en: "And you all, do you like this movie?", es: "¿Y a vosotros, os gusta esta película?"},
         {en: "You like chocolate.", es: "Te gusta el chocolate."},
+        {en: "As for me, I love chocolate.", es: "A mí me encanta el chocolate."},
         {en: "You like action movies.", es: "Te gustan las películas de acción."},
         {en: "He likes music.", es: "Le gusta la música."},
+        {en: "As for you (singular), you don't like vegetables.", es: "A ti no te gustan las verduras."},
         {en: "She likes flowers.", es: "Le gustan las flores."},
+        {en: "And her, does she like to dance?", es: "¿Y a ella, le gusta bailar?"},
         {en: "We like this restaurant.", es: "Nos gusta este restaurante."},
         {en: "We like to cook and dance.", es: "Nos gusta cocinar y bailar."},
+        {en: "As for you all, you love the beach.", es: "A vosotros os encanta la playa."},
         {en: "You all like the beach.", es: "Os gusta la playa."},
         {en: "You all like dogs.", es: "Os gustan los perros."},
+        {en: "As for him, he doesn't like sports.", es: "A él no le gustan los deportes."},
         {en: "They like pizza.", es: "Les gusta la pizza."},
         {en: "They don't like exams.", es: "No les gustan los exámenes."},
+        {en: "As for them (masc.), they love traveling.", es: "A ellos les encanta viajar."},
         {en: "María loves reading.", es: "A María le encanta leer."},
         {en: "I love cats.", es: "Me encantan los gatos."},
+        {en: "As for me, I don't like waiting.", es: "A mí no me gusta esperar."},
         {en: "My parents love the sea.", es: "A mis padres les encanta el mar."},
+        {en: "As for them (fem.), they like tea.", es: "A ellas les gusta el té."},
         {en: "We love weekends.", es: "Nos encantan los fines de semana."},
         {en: "My head hurts.", es: "Me duele la cabeza."},
+        {en: "And you all, do your legs hurt?", es: "¿Y a vosotros, os duelen las piernas?"},
         {en: "My feet hurt.", es: "Me duelen los pies."},
         {en: "His back hurts.", es: "Le duele la espalda."},
         {en: "My legs hurt.", es: "Me duelen las piernas."},
+        {en: "And you (formal), do you like wine?", es: "¿Y a usted, le gusta el vino?"},
         {en: "The noise bothers me.", es: "Me molesta el ruido."},
+        {en: "As for us, the noise doesn't bother us.", es: "A nosotros no nos molesta el ruido."},
         {en: "The mosquitoes bother us.", es: "Nos molestan los mosquitos."},
         {en: "Music interests them.", es: "Les interesa la música."},
+        {en: "And you (singular), does history interest you?", es: "¿Y a ti, te interesa la historia?"},
         {en: "Languages interest you.", es: "Te interesan los idiomas."},
         {en: "Money doesn't matter to me.", es: "No me importa el dinero."},
+        {en: "As for you all, money doesn't matter to you.", es: "A vosotros no os importa el dinero."},
         {en: "It doesn't matter to us.", es: "No nos importa."},
         {en: "I'm missing two euros.", es: "Me faltan dos euros."},
+        {en: "And us, are we missing a table?", es: "¿Y a nosotros, nos falta una mesa?"},
         {en: "We are missing a chair.", es: "Nos falta una silla."}
     ];
 
