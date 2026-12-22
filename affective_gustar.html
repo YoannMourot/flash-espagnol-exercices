@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gustar Reflex: Verbs Like Gustar</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #1a1a2e;
+            color: #fff;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .card {
+            background: #16213e;
+            padding: 2.5rem;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            border: 1px solid #0f3460;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            color: #e94560;
+            margin: 0;
+            font-size: 1.9rem;
+        }
+
+        .subtitle {
+            color: #f1c40f;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-top: 5px;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        details.description {
+            background: rgba(15, 52, 96, 0.6);
+            border-left: 3px solid #4ecca3;
+            border-radius: 8px;
+            padding: 12px 18px;
+            margin-bottom: 22px;
+            text-align: left;
+            font-size: 0.88rem;
+            color: #d1d8e0;
+            line-height: 1.55;
+        }
+
+        details.description summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: #4ecca3;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            user-select: none;
+        }
+
+        details.description summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details.description summary::after {
+            content: "▼";
+            font-size: 0.75rem;
+            transition: transform 0.2s ease;
+        }
+
+        details.description[open] summary::after {
+            transform: rotate(180deg);
+        }
+
+        details.description[open] summary {
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(78, 204, 163, 0.2);
+        }
+
+        details.description ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+
+        details.description li {
+            margin-bottom: 8px;
+        }
+
+        details.description li:last-child {
+            margin-bottom: 0;
+        }
+
+        details.description strong {
+            color: #fff;
+        }
+
+        .endings-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.83rem;
+            background: rgba(22, 33, 62, 0.75);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .endings-table th,
+        .endings-table td {
+            padding: 6px 10px;
+            border-bottom: 1px solid rgba(78, 204, 163, 0.15);
+            text-align: left;
+        }
+
+        .endings-table th {
+            color: #f1c40f;
+            font-weight: 600;
+        }
+
+        .endings-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .endings-table span.ending {
+            color: #4ecca3;
+            font-weight: bold;
+        }
+
+        .instruction {
+            color: #808dad;
+            margin-bottom: 15px;
+            font-style: italic;
+            font-size: 0.92rem;
+        }
+
+        .sentence-display {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #4ecca3;
+            min-height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            border: 2px solid transparent;
+            background: #0f3460;
+            color: #fff;
+            box-sizing: border-box;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #e94560;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            min-height: 60px;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        .progress {
+            margin-top: 15px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #808dad;
+            border-top: 1px solid #0f3460;
+            padding-top: 15px;
+        }
+
+        .progress span {
+            color: #f1c40f;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Gustar Reflex</h1>
+    <div class="subtitle">Verbs Like Gustar (A1–A2)</div>
+
+    <details class="description">
+        <summary>How it works & Grammar Rule</summary>
+        <ul>
+            <li><strong>Flipped Logic:</strong> In Spanish, instead of saying <em>"I like apples"</em>, you
+                literally say <em>"Apples please me"</em> (<strong>Me gustan las manzanas</strong>). The verb
+                always agrees with <strong>the thing liked/causing the feeling</strong>, not the person!
+                <table class="endings-table">
+                    <thead>
+                    <tr>
+                        <th>Person</th>
+                        <th>Pronoun</th>
+                        <th>Singular / Infinitive</th>
+                        <th>Plural Noun</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>I</td>
+                        <td><span class="ending">me</span></td>
+                        <td>gusta</td>
+                        <td>gustan</td>
+                    </tr>
+                    <tr>
+                        <td>you</td>
+                        <td><span class="ending">te</span></td>
+                        <td>gusta</td>
+                        <td>gustan</td>
+                    </tr>
+                    <tr>
+                        <td>he / she</td>
+                        <td><span class="ending">le</span></td>
+                        <td>gusta</td>
+                        <td>gustan</td>
+                    </tr>
+                    <tr>
+                        <td>we</td>
+                        <td><span class="ending">nos</span></td>
+                        <td>gusta</td>
+                        <td>gustan</td>
+                    </tr>
+                    <tr>
+                        <td>you all</td>
+                        <td><span class="ending">os</span></td>
+                        <td>gusta</td>
+                        <td>gustan</td>
+                    </tr>
+                    <tr>
+                        <td>they</td>
+                        <td><span class="ending">les</span></td>
+                        <td>gusta</td>
+                        <td>gustan</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </li>
+            <li><strong>Key Tricks:</strong> Always keep the definite article before nouns (<em>el café</em>,
+                <em>la música</em>) and body parts (<em>Me duele <strong>la</strong> cabeza</em>, not <em>mi</em>).
+                Even <strong>multiple infinitives</strong> stay singular (<em>Nos gust<strong>a</strong> cocinar y
+                    bailar</em>). Put <strong>no</strong> before the pronoun for negatives (<em>No me gusta...</em>),
+                and add <strong>A + name</strong> when naming someone (<em>A María le encanta...</em>).
+            </li>
+            <li><strong>Verbs used:</strong> <em>gustar</em> (like), <em>encantar</em> (love), <em>doler</em>
+                (hurt), <em>molestar</em> (bother), <em>interesar</em> (interest), <em>importar</em> (matter),
+                <em>faltar</em> (be missing).
+            </li>
+        </ul>
+    </details>
+
+    <div class="instruction">Translate into Spanish (omit optional emphases like "a mí/a ti" unless a person is
+        named; accents and punctuation are ignored).</div>
+    <div class="sentence-display" id="sentence-en">Loading...</div>
+    <input type="text" id="answer" placeholder="Your translation here..." autocomplete="off">
+    <div class="feedback" id="feedback"></div>
+    <div class="progress"><span id="progress">0/0</span></div>
+</div>
+
+<script>
+    // Fixed sequential database (30 sentences covering gustar & similar affective verbs)
+    const database = [
+        {en: "I like coffee.", es: "Me gusta el café."},
+        {en: "I like apples.", es: "Me gustan las manzanas."},
+        {en: "I like to travel.", es: "Me gusta viajar."},
+        {en: "I don't like the cold.", es: "No me gusta el frío."},
+        {en: "You like chocolate.", es: "Te gusta el chocolate."},
+        {en: "You like action movies.", es: "Te gustan las películas de acción."},
+        {en: "He likes music.", es: "Le gusta la música."},
+        {en: "She likes flowers.", es: "Le gustan las flores."},
+        {en: "We like this restaurant.", es: "Nos gusta este restaurante."},
+        {en: "We like to cook and dance.", es: "Nos gusta cocinar y bailar."},
+        {en: "You all like the beach.", es: "Os gusta la playa."},
+        {en: "You all like dogs.", es: "Os gustan los perros."},
+        {en: "They like pizza.", es: "Les gusta la pizza."},
+        {en: "They don't like exams.", es: "No les gustan los exámenes."},
+        {en: "María loves reading.", es: "A María le encanta leer."},
+        {en: "I love cats.", es: "Me encantan los gatos."},
+        {en: "My parents love the sea.", es: "A mis padres les encanta el mar."},
+        {en: "We love weekends.", es: "Nos encantan los fines de semana."},
+        {en: "My head hurts.", es: "Me duele la cabeza."},
+        {en: "My feet hurt.", es: "Me duelen los pies."},
+        {en: "His back hurts.", es: "Le duele la espalda."},
+        {en: "My legs hurt.", es: "Me duelen las piernas."},
+        {en: "The noise bothers me.", es: "Me molesta el ruido."},
+        {en: "The mosquitoes bother us.", es: "Nos molestan los mosquitos."},
+        {en: "Music interests them.", es: "Les interesa la música."},
+        {en: "Languages interest you.", es: "Te interesan los idiomas."},
+        {en: "Money doesn't matter to me.", es: "No me importa el dinero."},
+        {en: "It doesn't matter to us.", es: "No nos importa."},
+        {en: "I'm missing two euros.", es: "Me faltan dos euros."},
+        {en: "We are missing a chair.", es: "Nos falta una silla."}
+    ];
+
+    let currentIndex = 0;
+    let completedCount = 0;
+    let currentTask;
+    let combo = 0;
+    let isTransitioning = false;
+    let audioCtx = null;
+
+    const inputElement = document.getElementById('answer');
+    const feedbackElement = document.getElementById('feedback');
+    const progressElement = document.getElementById('progress');
+
+    function updateProgress() {
+        progressElement.innerText = `${completedCount}/${database.length}`;
+    }
+
+    function getAudioContext() {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+        }
+        return audioCtx;
+    }
+
+    function playTone(freq, startTime, duration, type = 'triangle', volume = 0.2) {
+        const ctx = getAudioContext();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        gain.gain.setValueAtTime(0.001, startTime);
+        gain.gain.linearRampToValueAtTime(volume, startTime + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(startTime);
+        osc.stop(startTime + duration);
+    }
+
+    function playComboSound(streak) {
+        const ctx = getAudioContext();
+        const now = ctx.currentTime;
+
+        if (streak === 1) {
+            // Combo 1: simple rising chime
+            playTone(523.25, now, 0.16, 'triangle', 0.2);        // C5
+            playTone(659.25, now + 0.09, 0.22, 'triangle', 0.22); // E5
+        } else if (streak === 2) {
+            // Combo 2: higher rising chime
+            playTone(587.33, now, 0.16, 'triangle', 0.22);        // D5
+            playTone(739.99, now + 0.09, 0.24, 'triangle', 0.24); // F#5
+        } else if (streak === 3) {
+            // Combo 3: high tension chime before final combo
+            playTone(659.25, now, 0.16, 'triangle', 0.24);        // E5
+            playTone(830.61, now + 0.09, 0.26, 'triangle', 0.26); // G#5
+        } else {
+            // Combo 4, 5, 6, 7+: Final combo fanfare
+            playTone(523.25, now, 0.14, 'triangle', 0.22);          // C5
+            playTone(659.25, now + 0.07, 0.14, 'triangle', 0.22);   // E5
+            playTone(783.99, now + 0.14, 0.16, 'triangle', 0.24);   // G5
+            playTone(1046.50, now + 0.21, 0.45, 'triangle', 0.28);  // C6
+            playTone(1318.51, now + 0.25, 0.42, 'sine', 0.14);      // E6 harmonic sparkle
+        }
+    }
+
+    function playErrorSound() {
+        const ctx = getAudioContext();
+        const now = ctx.currentTime;
+        playTone(220, now, 0.18, 'sawtooth', 0.1);
+        playTone(185, now + 0.12, 0.24, 'sawtooth', 0.1);
+    }
+
+    // Full string normalization (removes accents, punctuation, extra spaces)
+    function normalize(str) {
+        return str.toLowerCase()
+            .normalize("NFD").replace(/[\u0300-\u036f]/g, "") // Remove accents
+            .replace(/[.,;!?¿¡'’\-]/g, " ") // Replace punctuation with spaces
+            .replace(/\s+/g, " ") // Collapse multiple spaces
+            .trim();
+    }
+
+    function nextQuestion() {
+        if (completedCount >= database.length) {
+            completedCount = 0;
+            updateProgress();
+        }
+        currentTask = database[currentIndex];
+        currentIndex = (currentIndex + 1) % database.length;
+        document.getElementById('sentence-en').innerText = currentTask.en;
+        inputElement.value = "";
+        feedbackElement.innerHTML = "";
+        isTransitioning = false;
+        inputElement.focus();
+    }
+
+    inputElement.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && !isTransitioning) {
+            const userAnswer = normalize(inputElement.value);
+            const correctAnswer = normalize(currentTask.es);
+
+            if (userAnswer === correctAnswer) {
+                isTransitioning = true;
+                combo++;
+                completedCount++;
+                updateProgress();
+                playComboSound(combo);
+                feedbackElement.innerHTML = `<span style="color:#55efc4; font-weight:bold;">¡Excelente!</span><br><small style="color:#808dad;">${currentTask.es}</small>`;
+                setTimeout(nextQuestion, 1500);
+            } else {
+                combo = 0;
+                playErrorSound();
+                feedbackElement.innerHTML = `<span style="color:#ff7675; font-weight:bold;">Correction:</span><br><b style="color:#fff;">${currentTask.es}</b>`;
+            }
+        }
+    });
+
+    updateProgress();
+    nextQuestion();
+</script>
+</body>
+</html>
